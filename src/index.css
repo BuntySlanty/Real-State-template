@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1A1A1A;
+  --color-accent: #E8532A;
+  --color-accent-hover: #CC4420;
+  --color-secondary-bg: #F5F5F5;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #666666;
+  --color-text-light: #999999;
+  --color-border-light: #E5E5E5;
+  --color-border-lighter: #EEEEEE;
+  
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Utilities for Focus */
+*:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px;
+}
+
+/* 3D House Roofline Mask */
+.house-mask {
+  clip-path: polygon(
+    0% 56%, 
+    24% 45%, 
+    37% 56%, 
+    69% 51%, 
+    71% 51%, 
+    71% 40%, 
+    74% 40%, 
+    74% 51%, 
+    100% 60%, 
+    100% 100%, 
+    0% 100%
+  );
+}
+
+/* 3D House Foreground Mask to hide checkerboard top/side/bottom backgrounds */
+.house-front-mask {
+  clip-path: polygon(
+    16% 82%,
+    16% 50%,
+    24.5% 39%,
+    36.5% 53%,
+    65% 45%,
+    65% 34.5%,
+    73.5% 34.5%,
+    73.5% 48%,
+    84% 55%,
+    84% 82%,
+    16% 82%
+  );
+}
+
+/* Watermark Rise Animation */
+@keyframes watermarkRise {
+  0% {
+    transform: translateY(180px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+}
+
+.animate-watermark {
+  animation: watermarkRise 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hero floating animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 3s infinite ease-in-out;
+}
+
+/* Slide Entrance Animations */
+@keyframes slideInLeft {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInBottom {
+  0% {
+    transform: translateY(80px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-left {
+  animation: slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-bottom {
+  animation: slideInBottom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Image Loading State */
+img {
+  background-color: #F0F0F0;
+}
