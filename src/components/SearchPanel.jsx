@@ -1,128 +1,166 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Building2, MapPin, Search, Wallet } from 'lucide-react'
+
+const locations = [
+  'Delhi / NCR',
+  'Karachi / DHA',
+  'Islamabad / Blue Area',
+  'Bangalore / Whitefield',
+  'Dubai / Marina'
+]
+
+const propertyTypes = [
+  'Commercial',
+  'Residential',
+  'Apartment',
+  'Villa / House',
+  'Plot / Land'
+]
+
+const priceRanges = [
+  'PKR 50L - 2Cr',
+  'PKR 20L - 50L',
+  'PKR 2Cr - 5Cr',
+  'PKR 5Cr+'
+]
 
 export default function SearchPanel() {
-  const [location, setLocation] = useState('📍 Lahore / DHA')
-  const [type, setType] = useState('🏠 Residential')
-  const [price, setPrice] = useState('PKR 50L - 2Cr')
+  const [location, setLocation] = useState(locations[0])
+  const [type, setType] = useState(propertyTypes[0])
+  const [price, setPrice] = useState(priceRanges[0])
   const [isSearching, setIsSearching] = useState(false)
+  const [searchStatus, setSearchStatus] = useState('')
 
   const handleSearch = () => {
     setIsSearching(true)
+    setSearchStatus('Scanning featured demo listings...')
     setTimeout(() => {
-      alert(`Searching for properties in ${location} with type ${type} in range ${price}...`)
+      setSearchStatus(`Curated ${type.toLowerCase()} options for ${location} in the ${price} range are highlighted below.`)
       setIsSearching(false)
-    }, 800)
+    }, 700)
   }
 
   return (
-    <section id="search" className="bg-[#F5F5F5] py-[60px] px-6 md:px-[80px] m-0 w-full overflow-hidden">
-      <div className="max-w-[1200px] mx-auto">
-        
-        {/* TOP: Elevated Search container (rounded-[24px], shadow) */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+    <section id="search" className="bg-[#F4F6F8] px-4 md:px-10 lg:px-[80px] pt-12 pb-20 overflow-hidden">
+      <div className="mx-auto max-w-[1240px]">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="w-full border border-[#E5E5E5] rounded-[24px] p-8 md:py-8 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6 mb-16 shadow-[0_4px_24px_rgba(0,0,0,0.06)] bg-white -mt-24 relative z-40"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-[34px] bg-white p-5 md:p-8 shadow-[0_28px_80px_rgba(20,30,45,0.08)]"
         >
-          {/* Filter 1 — Location */}
-          <div className="flex-1 flex flex-col justify-center min-h-[48px] md:border-r border-[#E5E5E5] md:pr-6 cursor-pointer group">
-            <span className="text-[11px] text-[#999999] uppercase font-semibold select-none mb-1">Location</span>
-            <select 
-              value={location} 
-              onChange={(e) => setLocation(e.target.value)}
-              className="text-[14px] text-[#1A1A1A] font-medium bg-transparent border-b border-[#E5E5E5] focus:border-[#E8532A] outline-none mt-1 pb-2 cursor-pointer focus:text-[#E8532A] transition-colors"
-            >
-              <option value="📍 Lahore / DHA">📍 Lahore / DHA</option>
-              <option value="📍 Lahore / Gulberg">📍 Lahore / Gulberg</option>
-              <option value="📍 Lahore / Bahria Town">📍 Lahore / Bahria Town</option>
-              <option value="📍 Lahore / Model Town">📍 Lahore / Model Town</option>
-              <option value="📍 Lahore / Johar Town">📍 Lahore / Johar Town</option>
-            </select>
-          </div>
+          <h2 className="text-[24px] md:text-[30px] font-bold text-[#111111] mb-6">
+            Find Your Dream Home
+          </h2>
 
-          {/* Filter 2 — Type */}
-          <div className="flex-1 flex flex-col justify-center min-h-[48px] md:border-r border-[#E5E5E5] md:px-6 cursor-pointer group">
-            <span className="text-[11px] text-[#999999] uppercase font-semibold select-none mb-1">Type</span>
-            <select 
-              value={type} 
-              onChange={(e) => setType(e.target.value)}
-              className="text-[14px] text-[#1A1A1A] font-medium bg-transparent border-b border-[#E5E5E5] focus:border-[#E8532A] outline-none mt-1 pb-2 cursor-pointer focus:text-[#E8532A] transition-colors"
-            >
-              <option value="🏠 Residential">🏠 Residential</option>
-              <option value="🏢 Apartment">🏢 Apartment</option>
-              <option value="🏡 Villa / House">🏡 Villa / House</option>
-              <option value="💼 Commercial">💼 Commercial</option>
-              <option value="🌱 Plot / Land">🌱 Plot / Land</option>
-            </select>
-          </div>
-
-          {/* Filter 3 — Price */}
-          <div className="flex-1 flex flex-col justify-center min-h-[48px] md:px-6 cursor-pointer group">
-            <span className="text-[11px] text-[#999999] uppercase font-semibold select-none mb-1">Price</span>
-            <select 
-              value={price} 
-              onChange={(e) => setPrice(e.target.value)}
-              className="text-[14px] text-[#1A1A1A] font-medium bg-transparent border-b border-[#E5E5E5] focus:border-[#E8532A] outline-none mt-1 pb-2 cursor-pointer focus:text-[#E8532A] transition-colors"
-            >
-              <option value="PKR 50L - 2Cr">PKR 50L - 2Cr</option>
-              <option value="PKR 20L - 50L">PKR 20L - 50L</option>
-              <option value="PKR 2Cr - 5Cr">PKR 2Cr - 5Cr</option>
-              <option value="PKR 5Cr+">PKR 5Cr+</option>
-            </select>
-          </div>
-
-          {/* Search Action Pill Button */}
-          <button 
-            onClick={handleSearch}
-            disabled={isSearching}
-            className="bg-[#1A1A1A] hover:bg-[#E8532A] text-white text-[13px] font-bold py-[12px] px-[28px] rounded-full min-h-[48px] flex items-center justify-center transition-colors cursor-pointer select-none shadow-md"
-          >
-            {isSearching ? 'LEARNING...' : 'LEARN MORE 🔍'}
-          </button>
-        </motion.div>
-
-        {/* BELOW SEARCH BAR — Two column layout */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 pt-8">
-          {/* Left Column (50%) */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex-1 max-w-[500px]"
-          >
-            <span className="text-[12px] uppercase text-[#E8532A] font-bold tracking-wider mb-2 block">Find Your Dream Home</span>
-            <h2 className="text-[32px] text-[#1A1A1A] font-bold leading-tight mb-4 select-none">
-              Connecting People With <br />
-              <span className="font-bold">Perfect </span>
-              <span className="italic font-medium">Properties.</span>
-            </h2>
-            <p className="text-[14px] text-[#666666] leading-[1.7] max-w-[440px]">
-              DreamHomes is Lahore's trusted property platform helping buyers, sellers, and renters find the right match. We provide verified listings, price insights, and direct agent contact for faster and smarter property decisions.
-            </p>
-          </motion.div>
-
-          {/* Right Column (50%): Rounded Image Card */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex-1 w-full"
-          >
-            <div className="w-full h-[320px] md:h-[380px] overflow-hidden rounded-[24px] shadow-lg">
-              <img 
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" 
-                alt="Perfect Property" 
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-              />
+          <div className="rounded-[30px] bg-[#EEF2F6] p-4 md:p-5 grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-4 md:gap-6 items-end shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="search-location" className="text-[13px] text-[#111111] font-bold">
+                Location
+              </label>
+              <div className="flex items-center gap-2 border-b border-[#AEB7C2] pb-2">
+                <MapPin size={16} aria-hidden="true" className="text-[#111111]" />
+                <select
+                  id="search-location"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="w-full bg-transparent text-[13px] font-medium text-[#2B2B2B] outline-none cursor-pointer"
+                >
+                  {locations.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
             </div>
-          </motion.div>
-        </div>
 
+            <div className="flex flex-col gap-2">
+              <label htmlFor="search-type" className="text-[13px] text-[#111111] font-bold">
+                Type
+              </label>
+              <div className="flex items-center gap-2 border-b border-[#AEB7C2] pb-2">
+                <Building2 size={16} aria-hidden="true" className="text-[#111111]" />
+                <select
+                  id="search-type"
+                  value={type}
+                  onChange={(e) => setType(e.target.value)}
+                  className="w-full bg-transparent text-[13px] font-medium text-[#2B2B2B] outline-none cursor-pointer"
+                >
+                  {propertyTypes.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="search-price" className="text-[13px] text-[#111111] font-bold">
+                Price
+              </label>
+              <div className="flex items-center gap-2 border-b border-[#AEB7C2] pb-2">
+                <Wallet size={16} aria-hidden="true" className="text-[#111111]" />
+                <select
+                  id="search-price"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  className="w-full bg-transparent text-[13px] font-medium text-[#2B2B2B] outline-none cursor-pointer"
+                >
+                  {priceRanges.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSearch}
+              disabled={isSearching}
+              className="h-[46px] rounded-full bg-[#050505] px-7 text-white text-[13px] font-bold flex items-center justify-center gap-2 shadow-[0_14px_30px_rgba(0,0,0,0.24)] hover:bg-[#E8532A] disabled:hover:bg-[#050505] disabled:cursor-wait transition-colors cursor-pointer"
+            >
+              {isSearching ? 'LOADING...' : 'LEARN MORE'}
+              <Search size={16} aria-hidden="true" />
+            </button>
+          </div>
+
+          {searchStatus && (
+            <p role="status" aria-live="polite" className="mt-4 text-center text-[13px] font-medium text-[#666666]">
+              {searchStatus}
+            </p>
+          )}
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <h3 className="text-[34px] md:text-[44px] text-[#111111] font-bold leading-[1.1] tracking-tight select-none">
+                Connecting People With <br />
+                <span className="font-serif italic font-normal">Perfect</span> Properties.
+              </h3>
+              <p className="mt-7 text-[14px] md:text-[15px] text-[#555555] leading-[1.75] max-w-[740px]">
+                DreamHomes is a premium real estate demo built to feel polished and cinematic. It showcases verified listings, clean search filters, elegant cards, and responsive sections for a presentation-ready property experience.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="h-[190px] md:h-[230px] rounded-[38px] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.13)]"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1100&auto=format&fit=crop"
+                alt="Modern property exterior"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

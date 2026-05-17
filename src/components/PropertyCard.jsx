@@ -1,54 +1,52 @@
 import { motion } from 'framer-motion'
+import { MapPin } from 'lucide-react'
 
 export default function PropertyCard({ property, index }) {
   const handleBookTour = (e) => {
     e.stopPropagation()
     const message = `Hello, I am interested in booking a tour for ${property.title} in ${property.location}`
     const whatsappUrl = `https://wa.me/923059961118?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, '_blank')
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
+    <motion.article
+      initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -4, scale: 1.02 }}
-      className="bg-white rounded-[16px] overflow-hidden border border-[#E5E5E5] shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-shadow duration-300 flex flex-col justify-between"
+      transition={{ duration: 0.55, delay: index * 0.08 }}
+      whileHover={{ y: -8 }}
+      className="group overflow-hidden rounded-[24px] bg-[#090909] shadow-[0_22px_65px_rgba(0,0,0,0.14)]"
     >
-      {/* Top Image */}
-      <div className="w-full h-[185px] bg-[#F0F0F0] overflow-hidden">
+      <div className="h-[230px] overflow-hidden bg-[#E8ECF1]">
         <img
           src={property.image}
           alt={property.title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-700"
           loading="lazy"
         />
       </div>
 
-      {/* Content */}
-      <div className="p-5 flex flex-col justify-between flex-1">
-        <div className="mb-4">
-          <h3 className="text-[14px] font-bold text-[#1A1A1A] mb-1.5 line-clamp-1">
-            {property.title}
-          </h3>
-          <p className="text-[14px] font-bold text-[#E8532A] mb-2">
-            {property.price}
-          </p>
-          <p className="text-[12px] text-[#666666] flex items-center gap-1">
-            📍 {property.location}
-          </p>
-        </div>
+      <div className="bg-[#080808] p-5 text-white">
+        <h3 className="text-[17px] font-bold leading-tight line-clamp-1">
+          {property.title}
+        </h3>
+        <p className="text-[14px] font-bold text-white/90 mt-2">
+          {property.price}
+        </p>
+        <p className="text-[12px] text-white/65 flex items-center gap-1.5 mt-2">
+          <MapPin size={13} aria-hidden="true" className="flex-shrink-0" />
+          {property.location}
+        </p>
 
-        {/* Pill action button matching Figma template */}
         <button
           onClick={handleBookTour}
-          className="w-full bg-white border border-[#1A1A1A] text-[#1A1A1A] text-[12px] font-bold py-[10px] rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer select-none"
+          aria-label={`Book a tour for ${property.title} in ${property.location}`}
+          className="mt-5 w-full bg-white text-[#111111] text-[13px] font-bold py-[11px] rounded-full hover:bg-[#E8532A] hover:text-white transition-colors cursor-pointer select-none"
         >
           Book Tour
         </button>
       </div>
-    </motion.div>
+    </motion.article>
   )
 }

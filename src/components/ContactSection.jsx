@@ -1,13 +1,21 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { CheckCircle, Star } from 'lucide-react'
+
+const initialFormData = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  message: ''
+}
+
+const openWhatsApp = (message) => {
+  const whatsappUrl = `https://wa.me/923059961118?text=${encodeURIComponent(message)}`
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+}
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    message: ''
-  })
+  const [formData, setFormData] = useState(initialFormData)
   const [errors, setErrors] = useState({})
   const [success, setSuccess] = useState(false)
 
@@ -37,164 +45,162 @@ export default function ContactSection() {
       return
     }
 
-    setSuccess(true)
-    setTimeout(() => {
-      setSuccess(false)
-      const waMsg = `Hello DreamHomes Lahore, my name is ${formData.firstName} ${formData.lastName}. 
+    const waMsg = `Hello DreamHomes, my name is ${formData.firstName} ${formData.lastName}.
 Email: ${formData.email}
 Message: ${formData.message}`
-      const whatsappUrl = `https://wa.me/923059961118?text=${encodeURIComponent(waMsg)}`
-      window.open(whatsappUrl, '_blank')
-      setFormData({ firstName: '', lastName: '', email: '', message: '' })
-    }, 1500)
+
+    setErrors({})
+    openWhatsApp(waMsg)
+    setSuccess(true)
+    setFormData(initialFormData)
+    setTimeout(() => setSuccess(false), 2500)
   }
 
   return (
-    <section id="owners" className="bg-[#F5F5F5] py-[100px] px-4 md:px-10 lg:px-[80px] w-full block relative z-30 border-t border-[#E5E5E5]">
-      {/* Outer Card with rounded-[24px] matching Figma template */}
-      <div className="max-w-[1200px] mx-auto bg-[#1A1A1A] rounded-[24px] flex flex-col lg:flex-row gap-0 items-stretch shadow-2xl relative">
-        
-        {/* Left Column (Standard layout block for 100% stability) */}
-        <div className="flex-1 lg:flex-[0.9] flex flex-col justify-between text-white p-8 md:p-12 lg:p-16 bg-[#1A1A1A] rounded-t-[24px] lg:rounded-l-[24px] lg:rounded-tr-none">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col h-full justify-between"
-          >
+    <section id="owners" className="bg-[#F4F6F8] px-4 md:px-10 lg:px-[80px] py-20 overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.7 }}
+        className="mx-auto max-w-[1240px] rounded-[38px] bg-[#070707] p-4 md:p-8 lg:p-10 shadow-[0_30px_90px_rgba(0,0,0,0.20)]"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-6 lg:gap-10 items-stretch">
+          <div className="text-white p-6 md:p-10 lg:p-12 flex flex-col justify-between min-h-[430px]">
             <div>
-              <span className="inline-block border border-[#666] text-white text-[12px] font-medium rounded-full px-[16px] py-[4px] mb-6 uppercase tracking-wider select-none">
+              <span className="inline-flex border border-white/55 text-white text-[13px] font-semibold rounded-full px-[26px] py-[10px] mb-8 select-none">
                 Contact
               </span>
-              <h2 className="text-[26px] font-bold leading-[1.3] text-white mb-6 select-none">
+              <h2 className="text-[34px] md:text-[45px] font-bold leading-[1.12] text-white mb-7 select-none">
                 We are always ready to help you and answer your questions
               </h2>
-              <p className="text-[13px] text-[#999999] leading-[1.7] mb-8 select-none">
-                Stay informed with our bi-monthly email updates featuring market insights, new listings, and local property news. We respect your privacy.
+              <p className="text-[14px] text-white/62 leading-[1.75] max-w-[430px] select-none">
+                Stay informed with curated market updates, new showcase listings, local moves, and demo-ready property highlights. We respect your privacy and never share your information.
               </p>
             </div>
 
-            {/* Social Proof */}
-            <div className="flex items-center gap-3 mt-12 lg:mt-auto">
-              <div className="flex -space-x-3">
-                <img 
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop" 
-                  alt="Client 1" 
-                  className="w-[32px] h-[32px] rounded-full border-2 border-[#1A1A1A] object-cover"
-                />
-                <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" 
-                  alt="Client 2" 
-                  className="w-[32px] h-[32px] rounded-full border-2 border-[#1A1A1A] object-cover"
-                />
-                <img 
-                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop" 
-                  alt="Client 3" 
-                  className="w-[32px] h-[32px] rounded-full border-2 border-[#1A1A1A] object-cover"
-                />
+            <div className="flex items-center gap-4 mt-12">
+              <div className="flex -space-x-4">
+                {[
+                  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop',
+                  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop',
+                  'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop'
+                ].map((src, index) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={`Client ${index + 1}`}
+                    className="w-[46px] h-[46px] rounded-full border-2 border-[#070707] object-cover"
+                  />
+                ))}
               </div>
-              <div className="flex items-center gap-1.5 text-[12px] text-[#999999] select-none">
-                <span className="text-[#F5B800]">★</span>
+              <div className="flex items-center gap-2 text-[14px] text-white/70 select-none">
+                <Star size={15} fill="#F5B800" className="text-[#F5B800]" aria-hidden="true" />
                 <span>4.5/10K (Reviews)</span>
               </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
 
-        {/* Right Column: White Form Card (Standard layout wrapper with interior motion) */}
-        <div className="flex-1 lg:flex-[1.1] bg-[#1A1A1A] p-6 md:p-8 lg:p-12 flex flex-col justify-center rounded-b-[24px] lg:rounded-r-[24px] lg:rounded-bl-none">
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 36 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white rounded-[20px] p-6 md:p-8 shadow-lg relative w-full h-auto z-10"
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="relative rounded-[34px] bg-[#F5F7FA] p-6 md:p-8 lg:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
           >
             {success && (
-              <div className="absolute inset-0 bg-white/95 rounded-[20px] flex flex-col items-center justify-center text-center p-6 z-20">
-                <span className="text-4xl mb-4">✅</span>
-                <h3 className="text-[18px] font-bold text-[#1A1A1A] mb-2">Thank you!</h3>
+              <div
+                role="status"
+                aria-live="polite"
+                className="absolute inset-0 bg-white/95 rounded-[34px] flex flex-col items-center justify-center text-center p-6 z-20"
+              >
+                <CheckCircle size={46} className="text-[#111111] mb-4" aria-hidden="true" />
+                <h3 className="text-[20px] font-bold text-[#111111] mb-2">Thank you!</h3>
                 <p className="text-[13px] text-[#666666]">We will contact you shortly.</p>
               </div>
             )}
 
-            <h3 className="text-[20px] font-bold text-[#1A1A1A] mb-6 select-none">
+            <h3 className="text-[30px] md:text-[34px] font-bold text-[#111111] mb-7 select-none">
               Get in Touch
             </h3>
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5 text-[13px]">
-              {/* First Name & Last Name */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5 text-[13px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col">
-                  <label className="text-[12px] text-[#1A1A1A] font-bold mb-1.5 select-none">First Name</label>
+                  <label htmlFor="first-name" className="text-[13px] text-[#111111] font-bold mb-2 select-none">First Name</label>
                   <input
+                    id="first-name"
                     type="text"
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleChange}
-                    placeholder="First name"
-                    className={`border ${errors.firstName ? 'border-red-500' : 'border-[#E5E5E5]'} focus:border-[#E8532A] focus:ring-1 focus:ring-[#E8532A] outline-none py-2.5 px-4 rounded-[8px] text-[#1A1A1A] placeholder-[#CCCCCC] bg-[#F9F9F9] transition-all`}
+                    placeholder="First Name"
+                    aria-invalid={Boolean(errors.firstName)}
+                    aria-describedby={errors.firstName ? 'first-name-error' : undefined}
+                    className={`border ${errors.firstName ? 'border-red-500' : 'border-[#D7DDE5]'} focus:border-[#111111] outline-none py-3 px-4 rounded-[18px] text-[#111111] placeholder-[#A9B0BA] bg-transparent transition-all`}
                   />
-                  {errors.firstName && <span className="text-red-500 text-[10px] mt-1">{errors.firstName}</span>}
+                  {errors.firstName && <span id="first-name-error" className="text-red-500 text-[10px] mt-1">{errors.firstName}</span>}
                 </div>
 
                 <div className="flex flex-col">
-                  <label className="text-[12px] text-[#1A1A1A] font-bold mb-1.5 select-none">Last Name</label>
+                  <label htmlFor="last-name" className="text-[13px] text-[#111111] font-bold mb-2 select-none">Last Name</label>
                   <input
+                    id="last-name"
                     type="text"
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleChange}
-                    placeholder="Last name"
-                    className={`border ${errors.lastName ? 'border-red-500' : 'border-[#E5E5E5]'} focus:border-[#E8532A] focus:ring-1 focus:ring-[#E8532A] outline-none py-2.5 px-4 rounded-[8px] text-[#1A1A1A] placeholder-[#CCCCCC] bg-[#F9F9F9] transition-all`}
+                    placeholder="Last Name"
+                    aria-invalid={Boolean(errors.lastName)}
+                    aria-describedby={errors.lastName ? 'last-name-error' : undefined}
+                    className={`border ${errors.lastName ? 'border-red-500' : 'border-[#D7DDE5]'} focus:border-[#111111] outline-none py-3 px-4 rounded-[18px] text-[#111111] placeholder-[#A9B0BA] bg-transparent transition-all`}
                   />
-                  {errors.lastName && <span className="text-red-500 text-[10px] mt-1">{errors.lastName}</span>}
+                  {errors.lastName && <span id="last-name-error" className="text-red-500 text-[10px] mt-1">{errors.lastName}</span>}
                 </div>
               </div>
 
-              {/* Email */}
               <div className="flex flex-col">
-                <label className="text-[12px] text-[#1A1A1A] font-bold mb-1.5 select-none">Email Address</label>
+                <label htmlFor="email" className="text-[13px] text-[#111111] font-bold mb-2 select-none">Email Address</label>
                 <input
+                  id="email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="example@domain.com"
-                  className={`border ${errors.email ? 'border-red-500' : 'border-[#E5E5E5]'} focus:border-[#E8532A] focus:ring-1 focus:ring-[#E8532A] outline-none py-2.5 px-4 rounded-[8px] text-[#1A1A1A] placeholder-[#CCCCCC] bg-[#F9F9F9] transition-all`}
+                  placeholder="Email Address"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  className={`border ${errors.email ? 'border-red-500' : 'border-[#D7DDE5]'} focus:border-[#111111] outline-none py-3 px-4 rounded-[18px] text-[#111111] placeholder-[#A9B0BA] bg-transparent transition-all`}
                 />
-                {errors.email && <span className="text-red-500 text-[10px] mt-1">{errors.email}</span>}
+                {errors.email && <span id="email-error" className="text-red-500 text-[10px] mt-1">{errors.email}</span>}
               </div>
 
-              {/* Message */}
               <div className="flex flex-col">
-                <label className="text-[12px] text-[#1A1A1A] font-bold mb-1.5 select-none">Message</label>
+                <label htmlFor="message" className="text-[13px] text-[#111111] font-bold mb-2 select-none">Message</label>
                 <textarea
+                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  rows={4}
-                  placeholder="Write your inquiry here..."
-                  className={`border ${errors.message ? 'border-red-500' : 'border-[#E5E5E5]'} focus:border-[#E8532A] focus:ring-1 focus:ring-[#E8532A] outline-none py-2.5 px-4 rounded-[8px] text-[#1A1A1A] placeholder-[#CCCCCC] bg-[#F9F9F9] transition-all resize-none`}
+                  rows={5}
+                  placeholder="Message"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
+                  className={`border ${errors.message ? 'border-red-500' : 'border-[#D7DDE5]'} focus:border-[#111111] outline-none py-3 px-4 rounded-[18px] text-[#111111] placeholder-[#A9B0BA] bg-transparent transition-all resize-none`}
                 />
-                {errors.message && <span className="text-red-500 text-[10px] mt-1">{errors.message}</span>}
+                {errors.message && <span id="message-error" className="text-red-500 text-[10px] mt-1">{errors.message}</span>}
               </div>
 
-              {/* Submit Action Button (Pill shaped, black style matching template) */}
-              <div className="mt-2">
-                <button
-                  type="submit"
-                  className="bg-[#1A1A1A] text-white font-bold text-[13px] py-[12px] px-[32px] rounded-full hover:bg-[#E8532A] transition-colors cursor-pointer select-none shadow-md"
-                >
-                  Send Inquiry
-                </button>
-              </div>
+              <button
+                type="submit"
+                className="self-start bg-[#050505] text-white font-bold text-[13px] py-[13px] px-[34px] rounded-full hover:bg-[#E8532A] transition-colors cursor-pointer select-none shadow-[0_16px_35px_rgba(0,0,0,0.18)]"
+              >
+                Send Inquiry
+              </button>
             </form>
           </motion.div>
         </div>
-
-      </div>
+      </motion.div>
     </section>
   )
 }

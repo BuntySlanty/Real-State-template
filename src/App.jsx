@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { ArrowUp } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import SearchPanel from './components/SearchPanel'
@@ -29,7 +30,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] font-sans text-[#1A1A1A]">
+    <div className="min-h-screen bg-[#F4F6F8] font-sans text-[#111111]">
       <Navbar />
       <Hero />
       <SearchPanel />
@@ -44,10 +45,10 @@ function App() {
       {showScroll && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 w-10 h-10 rounded-full bg-[#1A1A1A] text-white flex items-center justify-center shadow-lg hover:bg-[#E8532A] transition-colors z-50 cursor-pointer"
+          className="fixed bottom-8 right-8 w-11 h-11 rounded-full bg-[#111111] text-white flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.24)] hover:bg-[#E8532A] transition-colors z-50 cursor-pointer"
           aria-label="Scroll to top"
         >
-          ↑
+          <ArrowUp size={18} aria-hidden="true" />
         </button>
       )}
     </div>
