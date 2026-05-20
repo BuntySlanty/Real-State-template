@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises')
 
 const base = 'http://127.0.0.1:9223'
-const appUrl = 'http://127.0.0.1:5173/'
+const appUrl = process.env.APP_URL || 'http://127.0.0.1:4173/'
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 async function createTab() {
@@ -87,29 +87,29 @@ async function main() {
   const assert = (name, value) => results.push({ name, pass: Boolean(value), value })
 
   await navigateWithViewport(1440, 950, false, 1)
-  await capture('C:/tmp/dreamhomes-redesign-desktop.png')
+  await capture('C:/tmp/estatenova-redesign-desktop.png')
 
-  assert('desktop page has brand and hero', await evaluate('document.body.innerText.includes("DreamHomes") && document.querySelector("#hero") !== null'))
-  assert('visible app text no longer contains Lahore', await evaluate('!document.body.innerText.includes("Lahore") && !document.title.includes("Lahore")'))
+  assert('desktop page has brand and hero', await evaluate('document.body.innerText.includes("EstateNova") && document.querySelector("#hero") !== null'))
+  assert('visible app text no longer contains old market names', await evaluate('!/(Delhi|Bangalore|Mumbai|Pune|Hyderabad|Kolkata|Dubai|NCR|DreamHomes)/.test(document.body.innerText + document.title)'))
   assert('no Vite error overlay', await evaluate('!document.querySelector(".vite-error-overlay, #webpack-dev-server-client-overlay")'))
   assert('no placeholder hash-only links', await evaluate('document.querySelectorAll("a[href=\\"#\\"]").length === 0'))
-  assert('core sections render', await evaluate('["search","tenants","buyers","owners","apps","dealers"].every((id) => document.getElementById(id))'))
-  assert('demo auth buttons disabled', await evaluate('Array.from(document.querySelectorAll("button")).filter((button) => ["Log In", "Sign Up"].includes(button.textContent.trim())).every((button) => button.disabled)'))
+  assert('core sections render', await evaluate('["hero","search","services","categories","properties","cities","contact","apps"].every((id) => document.getElementById(id))'))
+  assert('navbar has premium actions', await evaluate('document.body.innerText.includes("Login") && document.body.innerText.includes("Post Property")'))
 
-  await evaluate('Array.from(document.querySelectorAll("button")).find((button) => button.textContent.includes("LEARN MORE")).click()')
+  await evaluate('Array.from(document.querySelectorAll("button")).find((button) => button.textContent.includes("Search")).click()')
   await sleep(900)
-  assert('search shows inline status', await evaluate('document.body.innerText.includes("Curated commercial options for Delhi / NCR")'))
+  assert('search shows inline status', await evaluate('document.body.innerText.includes("Showing curated")'))
 
   await evaluate('window.__openedUrls = []; window.open = (url, target, features) => { window.__openedUrls.push({ url, target, features }); return null; }; true')
-  await evaluate('Array.from(document.querySelectorAll("button")).find((button) => button.textContent.trim() === "Book Tour").click()')
-  assert('book tour opens WhatsApp safely', await evaluate('window.__openedUrls.length === 1 && window.__openedUrls[0].url.startsWith("https://wa.me/923059961118") && window.__openedUrls[0].features.includes("noopener") && window.__openedUrls[0].features.includes("noreferrer")'))
+  await evaluate('Array.from(document.querySelectorAll("button")).find((button) => button.textContent.trim().includes("View Details")).click()')
+  assert('view details opens WhatsApp safely', await evaluate('window.__openedUrls.length === 1 && window.__openedUrls[0].url.startsWith("https://wa.me/923000000000") && window.__openedUrls[0].features.includes("noopener") && window.__openedUrls[0].features.includes("noreferrer")'))
 
-  await evaluate('document.querySelector("#owners button[type=submit]").click()')
+  await evaluate('document.querySelector("#contact button[type=submit]").click()')
   await sleep(100)
-  assert('contact invalid submit marks fields invalid', await evaluate('document.getElementById("first-name").getAttribute("aria-invalid") === "true" && document.body.innerText.includes("First name is required")'))
+  assert('contact invalid submit marks fields invalid', await evaluate('document.getElementById("name").getAttribute("aria-invalid") === "true" && document.body.innerText.includes("Name is required")'))
 
   await navigateWithViewport(390, 844, true, 2)
-  await capture('C:/tmp/dreamhomes-redesign-mobile.png')
+  await capture('C:/tmp/estatenova-redesign-mobile.png')
   const mobileMenuButton = await evaluate(`(() => {
     const button = document.querySelector('button[aria-controls="mobile-menu"]');
     const rect = button.getBoundingClientRect();
@@ -141,7 +141,7 @@ async function main() {
 
   console.log(JSON.stringify({
     results,
-    screenshots: ['C:/tmp/dreamhomes-redesign-desktop.png', 'C:/tmp/dreamhomes-redesign-mobile.png'],
+    screenshots: ['C:/tmp/estatenova-redesign-desktop.png', 'C:/tmp/estatenova-redesign-mobile.png'],
     errorEvents
   }, null, 2))
   ws.close()

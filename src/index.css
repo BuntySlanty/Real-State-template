@@ -1,179 +1,203 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1A1A1A;
-  --color-accent: #E8532A;
-  --color-accent-hover: #CC4420;
-  --color-secondary-bg: #F5F5F5;
-  --color-text-primary: #1A1A1A;
-  --color-text-secondary: #666666;
-  --color-text-light: #999999;
-  --color-border-light: #E5E5E5;
-  --color-border-lighter: #EEEEEE;
-  
-  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --color-black: #050505;
+  --color-soft-black: #111111;
+  --color-white: #ffffff;
+  --color-off-white: #f7f6f2;
+  --color-light-border: #e8e6de;
+  --color-muted-gray: #707070;
+  --color-text-dark: #171717;
+  --color-warm-accent: #c7a76c;
+
+  --font-sans: 'Manrope', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
 }
 
-/* Base styles */
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 92px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family: var(--font-sans);
-  color: var(--color-text-primary);
-  background-color: #F4F6F8;
+  min-width: 320px;
   overflow-x: hidden;
+  background: #f7f6f2;
+  color: #171717;
+  font-family: var(--font-sans);
 }
 
-/* Custom scrollbar */
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  background-color: transparent;
+}
+
+.content-shell {
+  width: min(calc(100% - 32px), 1280px);
+  margin-inline: auto;
+}
+
+.content-shell-narrow {
+  width: min(calc(100% - 32px), 790px);
+  margin-inline: auto;
+}
+
+.section-spacing {
+  padding-block: 64px;
+}
+
+.section-spacing-tight {
+  padding-block: 40px;
+}
+
+.section-spacing-bottom {
+  padding-bottom: 64px;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+::selection {
+  background-color: #050505;
+  color: #ffffff;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f7f6f2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-text-light);
-  border-radius: 4px;
+  background: #b6b1a5;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-secondary);
+  background: #707070;
 }
 
-/* Selection */
-::selection {
-  background-color: var(--color-accent);
-  color: #ffffff;
+:focus-visible {
+  outline: 2px solid #c7a76c !important;
+  outline-offset: 3px;
 }
 
-/* Utilities for Focus */
-*:focus-visible {
-  outline: 2px solid var(--color-accent) !important;
-  outline-offset: 2px;
+@media (min-width: 768px) {
+  .content-shell,
+  .content-shell-narrow {
+    width: min(calc(100% - 48px), 1280px);
+  }
+
+  .content-shell-narrow {
+    max-width: 790px;
+  }
+
+  .section-spacing {
+    padding-block: 80px;
+  }
+
+  .section-spacing-tight {
+    padding-block: 48px;
+  }
+
+  .section-spacing-bottom {
+    padding-bottom: 80px;
+  }
 }
 
-/* 3D House Roofline Mask */
-.house-mask {
-  clip-path: polygon(
-    0% 56%, 
-    24% 45%, 
-    37% 56%, 
-    69% 51%, 
-    71% 51%, 
-    71% 40%, 
-    74% 40%, 
-    74% 51%, 
-    100% 60%, 
-    100% 100%, 
-    0% 100%
-  );
+@media (min-width: 1024px) {
+  .content-shell,
+  .content-shell-narrow {
+    width: min(calc(100% - 80px), 1280px);
+  }
+
+  .content-shell-narrow {
+    max-width: 790px;
+  }
+
+  .section-spacing {
+    padding-block: 96px;
+  }
+
+  .section-spacing-tight {
+    padding-block: 56px;
+  }
+
+  .section-spacing-bottom {
+    padding-bottom: 96px;
+  }
 }
 
-/* 3D House Foreground Mask to hide checkerboard top/side/bottom backgrounds */
-.house-front-mask {
-  clip-path: polygon(
-    16% 82%,
-    16% 50%,
-    24.5% 39%,
-    36.5% 53%,
-    65% 45%,
-    65% 34.5%,
-    73.5% 34.5%,
-    73.5% 48%,
-    84% 55%,
-    84% 82%,
-    16% 82%
-  );
-}
-
-/* Watermark Rise Animation */
-@keyframes watermarkRise {
-  0% {
-    transform: translateY(180px);
+@keyframes imageReveal {
+  from {
     opacity: 0;
+    transform: scale(1.05);
   }
-  100% {
-    transform: translateY(0);
-    opacity: 0.85;
-  }
-}
-
-.animate-watermark {
-  animation: watermarkRise 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Hero floating animation */
-@keyframes float {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-  100% { transform: translateY(0); }
-}
-
-.animate-float {
-  animation: float 3s infinite ease-in-out;
-}
-
-/* Slide Entrance Animations */
-@keyframes slideInLeft {
-  0% {
-    transform: translateX(-100px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
+  to {
     opacity: 1;
+    transform: scale(1);
   }
 }
 
-@keyframes slideInRight {
-  0% {
-    transform: translateX(100px);
-    opacity: 0;
+.hero-image-reveal {
+  animation: imageReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-brand-title {
+  bottom: clamp(214px, 37svh, 388px);
+  font-size: clamp(3.7rem, 15.8vw, 14.5rem);
+  text-shadow: 0 26px 56px rgba(0, 0, 0, 0.36);
+}
+
+.hero-house {
+  width: min(1220px, 118vw);
+  max-height: min(58svh, 540px);
+}
+
+.hero-explore-button {
+  left: max(1rem, calc((100vw - 1280px) / 2 + 2.5rem));
+  bottom: clamp(124px, 18.8svh, 184px);
+}
+
+@media (max-width: 640px) {
+  .hero-brand-title {
+    bottom: clamp(128px, 21svh, 188px);
+    font-size: clamp(3rem, 15.5vw, 4.6rem);
   }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
+
+  .hero-house {
+    width: min(640px, 142vw);
+    max-height: 46svh;
   }
-}
 
-@keyframes slideInBottom {
-  0% {
-    transform: translateY(80px);
-    opacity: 0;
+  .hero-explore-button {
+    left: 20px;
+    bottom: clamp(106px, 16svh, 138px);
   }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.animate-slide-left {
-  animation: slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-slide-right {
-  animation: slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-slide-bottom {
-  animation: slideInBottom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Image Loading State */
-img {
-  background-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

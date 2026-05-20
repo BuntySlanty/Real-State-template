@@ -10,11 +10,11 @@ export default function StatCard({ stat, index }) {
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       whileHover={{ scale: 1.03 }}
-      className="bg-primary-black rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[140px]"
+      className="flex min-h-[158px] flex-col items-center justify-center rounded-[20px] bg-primary-black p-6 text-center"
     >
-      <Icon size={28} className="text-white/80 mb-3" strokeWidth={1.5} />
-      <p className="text-white text-2xl font-semibold">{stat.value}</p>
-      <p className="text-white/50 text-xs mt-1 tracking-wide">{stat.label}</p>
+      <Icon size={28} className="mb-3 text-white/80" strokeWidth={1.5} />
+      <p className="text-2xl font-semibold text-white">{stat.value}</p>
+      <p className="mt-1 text-xs tracking-wide text-white/50">{stat.label}</p>
     </motion.div>
   )
 }

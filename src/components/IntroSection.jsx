@@ -1,67 +1,71 @@
 import { motion } from 'framer-motion'
+import { BadgeCheck, MapPinned } from 'lucide-react'
+import { introImage } from '../data/siteData'
+import { fadeLeft, fadeRight, viewportOnce } from '../utils/motion'
 
 export default function IntroSection() {
   return (
-    <section className="px-6 md:px-10 lg:px-16 py-20 md:py-28">
-      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        {/* Left - Text */}
+    <section className="section-spacing bg-off-white">
+      <div className="content-shell grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
         <motion.div
-          initial={{ x: -50, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+          variants={fadeLeft}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="max-w-[620px]"
         >
-          <p className="text-xs text-muted-gray font-medium tracking-[0.2em] uppercase mb-4">
-            About EstateNova
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-gray">
+            EstateNova Advantage
           </p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-primary-black leading-tight tracking-tight mb-6">
-            Connecting People With{' '}
-            <span className="font-serif-italic font-normal">Perfect</span>{' '}
-            Properties.
+          <h2 className="mt-4 text-[38px] font-extrabold leading-[0.98] tracking-[-0.045em] text-text-dark md:text-[52px] lg:text-[62px]">
+            A better way to discover your next property.
           </h2>
-          <p className="text-muted-gray text-base md:text-lg leading-relaxed max-w-lg">
-            We bridge the gap between property seekers and verified listings. Whether you're buying
-            your first home, selling a cherished property, or searching for the ideal rental — our
-            platform makes it effortless to compare options, connect with trusted agents, and make
-            confident decisions, faster than ever.
+          <p className="mt-6 text-[16px] leading-[1.85] text-muted-gray md:text-[18px]">
+            EstateNova helps buyers, tenants, owners, and real-estate agents move faster with verified listings, location context, and simple ways to contact trusted sellers across Pakistan's leading cities.
           </p>
-          <div className="flex gap-8 mt-10">
-            <div>
-              <p className="text-3xl font-semibold text-primary-black">12K+</p>
-              <p className="text-xs text-muted-gray mt-1 tracking-wide">Happy Clients</p>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-[20px] border border-light-border bg-white p-5 md:p-6">
+              <BadgeCheck size={22} aria-hidden="true" />
+              <h3 className="mt-4 text-[18px] font-extrabold text-soft-black">Verified inventory</h3>
+              <p className="mt-2 text-[14px] leading-[1.7] text-muted-gray">
+                Listings are reviewed for agent identity, location clarity, and core property details.
+              </p>
             </div>
-            <div className="w-px bg-light-border" />
-            <div>
-              <p className="text-3xl font-semibold text-primary-black">8+</p>
-              <p className="text-xs text-muted-gray mt-1 tracking-wide">Years Experience</p>
-            </div>
-            <div className="w-px bg-light-border" />
-            <div>
-              <p className="text-3xl font-semibold text-primary-black">200+</p>
-              <p className="text-xs text-muted-gray mt-1 tracking-wide">Expert Agents</p>
+            <div className="rounded-[20px] border border-light-border bg-white p-5 md:p-6">
+              <MapPinned size={22} aria-hidden="true" />
+              <h3 className="mt-4 text-[18px] font-extrabold text-soft-black">City-level context</h3>
+              <p className="mt-2 text-[14px] leading-[1.7] text-muted-gray">
+                Compare neighborhoods, budgets, and property formats before you make an inquiry.
+              </p>
             </div>
           </div>
         </motion.div>
 
-        {/* Right - Image */}
         <motion.div
-          initial={{ x: 50, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          variants={fadeRight}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
           className="relative"
         >
-          <div className="rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.1)]">
+          <div className="overflow-hidden rounded-[28px] shadow-[0_30px_90px_rgba(0,0,0,0.14)]">
             <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop"
-              alt="Modern home interior"
-              className="w-full h-[400px] md:h-[480px] object-cover hover:scale-105 transition-transform duration-700"
+              src={introImage}
+              alt="Premium modern home interior with warm natural light"
+              width="1400"
+              height="980"
+              loading="lazy"
+              className="aspect-[1.22/1] w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
             />
           </div>
-          {/* Floating Label */}
-          <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg px-5 py-3">
-            <p className="text-xs text-muted-gray">Verified Listings</p>
-            <p className="text-lg font-semibold text-primary-black">50,000+</p>
+          <div className="absolute bottom-4 left-4 max-w-[260px] rounded-[20px] border border-white/65 bg-white/90 p-4 shadow-[0_18px_60px_rgba(0,0,0,0.16)] backdrop-blur-md sm:bottom-5 sm:left-5 sm:p-5">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-gray">
+              Verified by local agents
+            </p>
+            <p className="mt-2 text-[24px] font-extrabold leading-tight tracking-[-0.03em] text-soft-black">
+              Faster checks. Cleaner decisions.
+            </p>
           </div>
         </motion.div>
       </div>

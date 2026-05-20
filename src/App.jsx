@@ -1,11 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import SearchPanel from './components/SearchPanel'
+import IntroSection from './components/IntroSection'
 import OfferSection from './components/OfferSection'
-import CitySection from './components/CitySection'
+import CategorySection from './components/CategorySection'
 import RecommendedProperties from './components/RecommendedProperties'
+import StatsSection from './components/StatsSection'
+import TrustSection from './components/TrustSection'
+import CitySection from './components/CitySection'
 import ContactSection from './components/ContactSection'
 import DownloadBanner from './components/DownloadBanner'
 import Footer from './components/Footer'
@@ -14,44 +19,52 @@ function App() {
   const [showScroll, setShowScroll] = useState(false)
 
   useEffect(() => {
-    const checkScrollTop = () => {
-      if (!showScroll && window.scrollY > 300) {
-        setShowScroll(true)
-      } else if (showScroll && window.scrollY <= 300) {
-        setShowScroll(false)
-      }
-    }
-    window.addEventListener('scroll', checkScrollTop)
+    const checkScrollTop = () => setShowScroll(window.scrollY > 420)
+    checkScrollTop()
+    window.addEventListener('scroll', checkScrollTop, { passive: true })
     return () => window.removeEventListener('scroll', checkScrollTop)
-  }, [showScroll])
+  }, [])
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6F8] font-sans text-[#111111]">
-      <Navbar />
-      <Hero />
-      <SearchPanel />
-      <OfferSection />
-      <CitySection />
-      <RecommendedProperties />
-      <ContactSection />
-      <DownloadBanner />
-      <Footer />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-off-white font-sans text-text-dark">
+        <Navbar />
+        <main>
+          <Hero />
+          <SearchPanel />
+          <IntroSection />
+          <OfferSection />
+          <CategorySection />
+          <RecommendedProperties />
+          <StatsSection />
+          <TrustSection />
+          <CitySection />
+          <ContactSection />
+          <DownloadBanner />
+        </main>
+        <Footer />
 
-      {/* Scroll to Top Button */}
-      {showScroll && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 w-11 h-11 rounded-full bg-[#111111] text-white flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.24)] hover:bg-[#E8532A] transition-colors z-50 cursor-pointer"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp size={18} aria-hidden="true" />
-        </button>
-      )}
-    </div>
+        <AnimatePresence>
+          {showScroll && (
+            <motion.button
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ duration: 0.24 }}
+              onClick={scrollToTop}
+              className="fixed bottom-6 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black text-white shadow-[0_18px_48px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:-translate-y-0.5 md:bottom-8 md:right-8"
+              aria-label="Scroll to top"
+            >
+              <ArrowUp size={18} aria-hidden="true" />
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   )
 }
 

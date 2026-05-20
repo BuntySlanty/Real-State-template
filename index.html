@@ -4,11 +4,63 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A polished real estate demo for exploring verified homes, apartments, villas, and commercial properties." />
-    <title>DreamHomes — Find Your Dream Property</title>
+    <meta name="description" content="Find verified homes, apartments, plots, and commercial properties across Pakistan. Compare listings and connect with trusted real-estate agents." />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:title" content="EstateNova | Verified Properties in Pakistan" />
+    <meta property="og:description" content="Find verified homes, apartments, plots, and commercial properties across Pakistan. Compare listings and connect with trusted real-estate agents." />
+    <meta property="og:image" content="/hero-house.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://estatenova.com/" />
+    <title>EstateNova | Verified Properties in Pakistan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://estatenova.com/#organization",
+            "name": "EstateNova",
+            "url": "https://estatenova.com/",
+            "logo": "https://estatenova.com/favicon.svg",
+            "email": "hello@estatenova.com",
+            "telephone": "+92 300 0000000"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://estatenova.com/#website",
+            "url": "https://estatenova.com/",
+            "name": "EstateNova",
+            "description": "Verified Properties. Smarter Decisions.",
+            "publisher": {
+              "@id": "https://estatenova.com/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://estatenova.com/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://estatenova.com/#localbusiness",
+            "name": "EstateNova",
+            "image": "https://estatenova.com/hero-house.jpg",
+            "url": "https://estatenova.com/",
+            "telephone": "+92 300 0000000",
+            "email": "hello@estatenova.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Lahore",
+              "addressCountry": "PK"
+            },
+            "areaServed": "Pakistan"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

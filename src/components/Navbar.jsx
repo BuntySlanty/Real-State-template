@@ -1,126 +1,161 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 const navLinks = [
-  { label: 'Buyers', targetId: 'buyers' },
-  { label: 'Tenants', targetId: 'tenants' },
-  { label: 'Owners', targetId: 'owners' },
-  { label: 'Dealers', targetId: 'dealers' }
+  { label: 'Buy', targetId: 'properties' },
+  { label: 'Rent', targetId: 'search' },
+  { label: 'Sell', targetId: 'contact' },
+  { label: 'Projects', targetId: 'categories' },
+  { label: 'Contact', targetId: 'contact' }
 ]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
 
-  const scrollToTop = (e) => {
-    e.preventDefault()
-    setIsOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const handleLinkClick = (e, targetId) => {
     e.preventDefault()
     setIsOpen(false)
     const element = document.getElementById(targetId)
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 
+  const handleLogoClick = (e) => {
+    e.preventDefault()
+    setIsOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const textTone = isScrolled ? 'text-soft-black' : 'text-white'
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[100] px-4 pt-4 md:px-10 lg:px-[80px] pointer-events-none">
-      <div className="mx-auto max-w-[1280px] h-[62px] rounded-full border border-white/25 bg-[#0B0B0D]/45 text-white backdrop-blur-xl shadow-[0_18px_55px_rgba(0,0,0,0.18)] pointer-events-auto">
-        <div className="h-full flex items-center justify-between px-6 md:px-7">
-          <a href="#hero" onClick={scrollToTop} className="flex items-center text-[20px] md:text-[22px] font-bold leading-none tracking-tight">
-            <span>DreamHomes</span>
-          </a>
+    <motion.nav
+      initial={{ opacity: 0, y: -18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-0 z-[100] py-3"
+      aria-label="Primary navigation"
+    >
+      <div
+        className={`content-shell flex min-h-[72px] items-center justify-between rounded-full border px-4 transition-all duration-300 sm:px-5 md:px-6 lg:px-8 ${
+          isScrolled
+            ? 'border-black/10 bg-white/88 text-soft-black shadow-[0_18px_60px_rgba(0,0,0,0.12)] backdrop-blur-xl'
+            : 'border-white/22 bg-white/8 text-white shadow-[0_18px_55px_rgba(0,0,0,0.18)] backdrop-blur-md'
+        }`}
+      >
+        <a
+          href="#hero"
+          onClick={handleLogoClick}
+          className={`flex min-w-0 flex-col leading-none ${textTone}`}
+          aria-label="EstateNova home"
+        >
+          <span className="text-[20px] font-extrabold tracking-[-0.03em] md:text-[22px]">EstateNova</span>
+          <span className={`mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.2em] sm:block ${isScrolled ? 'text-muted-gray' : 'text-white/58'}`}>
+            Verified Properties
+          </span>
+        </a>
 
-          <div className="hidden md:flex items-center gap-9">
-            {navLinks.map(({ label, targetId }) => (
-              <a
-                key={label}
-                href={`#${targetId}`}
-                onClick={(e) => handleLinkClick(e, targetId)}
-                className="text-[13px] font-semibold text-white/85 relative group hover:text-white transition-colors duration-200"
-              >
-                {label}
-                <span className="absolute left-0 -bottom-[5px] w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-          </div>
-
-          <div className="hidden md:flex items-center gap-3">
-            <button
-              type="button"
-              disabled
-              title="Log in is not available in this demo"
-              className="text-[13px] text-white border border-white/55 rounded-full px-[22px] py-[9px] opacity-90 cursor-not-allowed"
+        <div className="hidden items-center gap-7 lg:flex xl:gap-9">
+          {navLinks.map(({ label, targetId }) => (
+            <a
+              key={label}
+              href={`#${targetId}`}
+              onClick={(e) => handleLinkClick(e, targetId)}
+              className={`relative text-[13px] font-bold transition-colors duration-200 ${
+                isScrolled ? 'text-soft-black/72 hover:text-soft-black' : 'text-white/78 hover:text-white'
+              }`}
             >
-              Log In
-            </button>
-            <button
-              type="button"
-              disabled
-              title="Sign up is not available in this demo"
-              className="bg-black text-white text-[13px] font-bold px-[24px] py-[10px] rounded-full shadow-[0_12px_24px_rgba(0,0,0,0.25)] opacity-95 cursor-not-allowed"
-            >
-              Sign Up
-            </button>
-          </div>
-
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white z-[101] cursor-pointer"
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+              {label}
+            </a>
+          ))}
         </div>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <a
+            href="#contact"
+            onClick={(e) => handleLinkClick(e, 'contact')}
+            className={`rounded-full px-5 py-3 text-[13px] font-bold transition-colors ${
+              isScrolled ? 'text-soft-black hover:bg-black/5' : 'text-white hover:bg-white/10'
+            }`}
+          >
+            Login
+          </a>
+          <a
+            href="#contact"
+            onClick={(e) => handleLinkClick(e, 'contact')}
+          className={`rounded-full px-5 py-3 text-[13px] font-extrabold transition-all duration-200 hover:-translate-y-0.5 ${
+              isScrolled ? 'bg-black text-white shadow-[0_12px_30px_rgba(0,0,0,0.16)]' : 'bg-white text-black shadow-[0_14px_34px_rgba(0,0,0,0.22)]'
+            }`}
+          >
+            Post Property
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors lg:hidden ${
+            isScrolled ? 'bg-black text-white' : 'bg-white text-black'
+          }`}
+          aria-label="Toggle menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+        >
+          {isOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+        </button>
       </div>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.22 }}
             id="mobile-menu"
-            className="md:hidden mt-3 mx-auto max-w-[1280px] rounded-[28px] border border-white/20 bg-[#0B0B0D]/90 text-white backdrop-blur-xl shadow-2xl py-4 px-5 flex flex-col gap-3 pointer-events-auto"
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.24 }}
+            className="content-shell mt-3 border border-white/12 bg-black/94 p-5 text-white shadow-[0_28px_70px_rgba(0,0,0,0.36)] backdrop-blur-xl lg:hidden"
           >
-            {navLinks.map(({ label, targetId }) => (
+            <div className="flex flex-col">
+              {navLinks.map(({ label, targetId }) => (
+                <a
+                  key={label}
+                  href={`#${targetId}`}
+                  onClick={(e) => handleLinkClick(e, targetId)}
+                  className="border-b border-white/10 py-4 text-[20px] font-bold"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a
-                key={label}
-                href={`#${targetId}`}
-                onClick={(e) => handleLinkClick(e, targetId)}
-                className="text-[15px] font-semibold py-3 border-b border-white/10"
+                href="#contact"
+                onClick={(e) => handleLinkClick(e, 'contact')}
+                className="rounded-full border border-white/18 px-5 py-3 text-center text-[14px] font-bold"
               >
-                {label}
+                Login
               </a>
-            ))}
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <button
-                type="button"
-                disabled
-                title="Log in is not available in this demo"
-                className="text-center text-[14px] text-white border border-white/40 rounded-full py-[10px] opacity-75 cursor-not-allowed"
+              <a
+                href="#contact"
+                onClick={(e) => handleLinkClick(e, 'contact')}
+                className="rounded-full bg-white px-5 py-3 text-center text-[14px] font-extrabold text-black"
               >
-                Log In
-              </button>
-              <button
-                type="button"
-                disabled
-                title="Sign up is not available in this demo"
-                className="text-center bg-white text-[#111111] text-[14px] font-bold rounded-full py-[10px] opacity-85 cursor-not-allowed"
-              >
-                Sign Up
-              </button>
+                Post Property
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </motion.nav>
   )
 }

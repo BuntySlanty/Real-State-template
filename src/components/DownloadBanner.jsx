@@ -1,28 +1,52 @@
 import { motion } from 'framer-motion'
+import { Download, Smartphone } from 'lucide-react'
+import { fadeUp, viewportOnce } from '../utils/motion'
+
+const appImage =
+  'https://images.unsplash.com/photo-1486325212027-8081e485255e?q=82&w=1600&auto=format&fit=crop'
 
 export default function DownloadBanner() {
   return (
-    <section id="apps" className="bg-[#F4F6F8] px-4 md:px-10 lg:px-[80px] pt-8 pb-16 overflow-hidden">
+    <section id="apps" className="section-spacing-bottom bg-off-white">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-        className="mx-auto max-w-[1240px] h-[260px] md:h-[310px] relative rounded-[42px] overflow-hidden shadow-[0_26px_80px_rgba(0,0,0,0.18)]"
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="content-shell relative min-h-[380px] overflow-hidden rounded-[28px] bg-black p-6 shadow-[0_32px_90px_rgba(0,0,0,0.18)] md:p-10 lg:p-12"
       >
         <div
-          className="absolute inset-0 bg-cover bg-center scale-[1.02]"
-          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&auto=format&fit=crop')` }}
+          className="absolute inset-0 bg-cover bg-center opacity-60"
+          style={{ backgroundImage: `url('${appImage}')` }}
+          aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-black/58" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.88)_0%,rgba(5,5,5,0.66)_52%,rgba(5,5,5,0.38)_100%)]" />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 z-10">
-          <h2 className="text-white text-[34px] md:text-[52px] font-bold mb-4 tracking-tight select-none">
-            Download The App
+        <div className="relative z-10 flex min-h-[300px] max-w-[620px] flex-col justify-center text-white">
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-white/58">EstateNova App</p>
+          <h2 className="mt-4 text-[40px] font-extrabold leading-[0.98] tracking-[-0.05em] md:text-[58px]">
+            Search properties anywhere.
           </h2>
-          <p className="text-white/82 text-[16px] md:text-[22px] leading-[1.35] max-w-[680px] select-none">
-            Download the DreamHomes app to explore verified properties, compare prices, and connect with trusted sellers anytime, anywhere.
+          <p className="mt-5 text-[17px] leading-[1.75] text-white/72">
+            Save listings, compare options, and contact agents directly from your phone.
           </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              className="inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-full bg-white px-6 text-[14px] font-extrabold text-black transition-all duration-200 hover:-translate-y-0.5 sm:w-auto"
+            >
+              <Smartphone size={18} aria-hidden="true" />
+              App Store
+            </button>
+            <button
+              type="button"
+              className="inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-full border border-white/20 bg-white/10 px-6 text-[14px] font-extrabold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 sm:w-auto"
+            >
+              <Download size={18} aria-hidden="true" />
+              Google Play
+            </button>
+          </div>
         </div>
       </motion.div>
     </section>
